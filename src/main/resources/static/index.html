@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>智慧健康日誌與風險評估</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="wrap">
+        <header class="masthead">
+            <div class="dot" aria-hidden="true"></div>
+            <div>
+                <h1>智慧健康日誌</h1>
+                <p class="sub">決策樹依「睡眠 → 步數 → 心情」逐層判定你的健康風險等級</p>
+            </div>
+        </header>
+
+        <!-- 目前風險（最新一筆）：徽章 + 決策路徑 -->
+        <section class="card hero" aria-live="polite">
+            <div class="hero-head">
+                <span class="eyebrow">目前風險等級</span>
+                <span id="riskDate" class="caption"></span>
+            </div>
+            <div id="riskBadge" class="badge badge--empty">尚無資料</div>
+            <ol id="riskPath" class="path"></ol>
+        </section>
+
+        <!-- 輸入表單 -->
+        <section class="card">
+            <h2>記錄今日數據</h2>
+            <div class="form">
+                <div class="field">
+                    <label for="logDate">日期</label>
+                    <input type="date" id="logDate">
+                </div>
+                <div class="field">
+                    <label for="sleep">睡眠時數 <span class="hint">小時</span></label>
+                    <input type="number" id="sleep" step="0.1" min="0" max="24" placeholder="7.5">
+                </div>
+                <div class="field">
+                    <label for="steps">步數 <span class="hint">步</span></label>
+                    <input type="number" id="steps" step="1" min="0" placeholder="8000">
+                </div>
+                <div class="field">
+                    <label for="mood">心情分數 <span class="hint">1–10</span></label>
+                    <input type="number" id="mood" step="1" min="1" max="10" placeholder="7">
+                </div>
+            </div>
+            <div class="actions">
+                <button id="submitBtn" class="btn btn--primary">新增紀錄</button>
+                <button id="cancelBtn" class="btn btn--ghost" hidden>取消編輯</button>
+                <span id="formMsg" class="msg"></span>
+            </div>
+        </section>
+
+        <!-- 歷史紀錄 + 趨勢折線圖 -->
+        <section class="card">
+            <h2>歷史紀錄</h2>
+            <div id="chart" class="chart"></div>
+            <div class="legend">
+                <span><i class="sw sw--sleep"></i>睡眠</span>
+                <span><i class="sw sw--steps"></i>步數</span>
+                <span><i class="sw sw--mood"></i>心情</span>
+            </div>
+            <div class="table-scroll">
+                <table id="logTable">
+                    <thead>
+                        <tr><th>日期</th><th class="num">睡眠</th><th class="num">步數</th><th class="num">心情</th><th>風險</th><th></th></tr>
+                    </thead>
+                    <tbody id="logBody"></tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- 進階加分：資訊增益 -->
+        <section class="card">
+            <div class="hero-head">
+                <h2>進階分析 · 資訊增益（C4.5）</h2>
+                <button id="igBtn" class="btn btn--ghost">計算</button>
+            </div>
+            <p class="caption">以目前資料計算各特徵的資訊增益，找出最該優先切分的特徵（決策樹根節點）。</p>
+            <div id="igResult"></div>
+        </section>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
